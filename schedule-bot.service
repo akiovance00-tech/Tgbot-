@@ -1,0 +1,17 @@
+# Служба systemd для Linux-сервера (Ubuntu/Debian).
+# Установка: см. раздел «Вариант Б» в файле ГАЙД_по_внедрению.md
+[Unit]
+Description=Telegram bot - work schedule
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=schedulebot
+WorkingDirectory=/opt/schedule_bot
+ExecStart=/usr/bin/python3 /opt/schedule_bot/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
